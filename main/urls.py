@@ -18,11 +18,13 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from book.views import about_me, favorite_writers,current_datetime
+from book.views import about_me, favorite_writers,current_datetime, book_view, book_list_view
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about_me/', about_me),
     path('favorite_writers/', favorite_writers),
     path('current_datetime/', current_datetime),
+    path('book_list/', book_view),
+    path('book_detail/<int:id>/', book_list_view),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

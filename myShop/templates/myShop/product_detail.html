@@ -1,0 +1,37 @@
+<h1>{{ product_id.name }}</h1>
+<h2>
+    <p>Артикул: {{ product_id.sku }}</p>
+</h2>
+<h3>
+    <p>Описание: {{ product_id.description }}</p>
+</h3>
+<h4>
+    <p>Цена: {{ product_id.price }}</p>
+    <p>Количество на складе: {{ product_id.stock }}</p>
+    <p>В наличии: {% if product_id.is_available %}Да{% else %}Нет{% endif %}</p>
+    <p>Дата поступления: {{ product_id.create_data_product }}</p>
+    <p>Дата создания: {{ product_id.created_at }}</p>
+</h4>
+
+<h2>Серийный номер</h2>
+{% if product_id.serialnumber %}
+    <h3>
+        <p>Номер: {{ product_id.serialnumber.number }}</p>
+        <p>Дата выдачи: {{ product_id.serialnumber.issued_at }}</p>
+    </h3>
+{% else %}
+    <p>Серийный номер не указан</p>
+{% endif %}
+
+<h2>Комментарии к товару</h2>
+<ul>
+    {% for comment in product_id.productcomment_set.all %}
+        <li>
+            <h3>
+                <p>Автор: {{ comment.author }}</p>
+            </h3>
+            <p>Комментарий: {{ comment.text }}</p>
+            <p>{{ comment.created_at }}</p>
+        </li>
+    {% endfor %}
+</ul>

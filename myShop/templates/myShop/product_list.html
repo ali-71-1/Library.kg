@@ -1,0 +1,21 @@
+<h1>Товары</h1>
+<ul>
+    {% for i in products %}
+        <li>
+            <h2>{{ i.name }}</h2>
+            <h3>
+                <p>Артикул: {{ i.sku }}</p>
+            </h3>
+            <h4>
+                <p>Цена: {{ i.price }}</p>
+                <p>Количество на складе: {{ i.stock }}</p>
+                <p>В наличии: {% if i.is_available %}Да{% else %}Нет{% endif %}</p>
+                <p>Дата поступления: {{ i.create_data_product }}</p>
+                <p>{{ i.created_at }}</p>
+            </h4>
+            <h5>
+                <a href="/product_detail/{{ i.id }}/">Подробнее...</a>
+            </h5>
+        </li>
+    {% endfor %}
+</ul>

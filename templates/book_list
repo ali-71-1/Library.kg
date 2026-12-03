@@ -1,5 +1,6 @@
 <h1>Книги</h1>
 <ul>
+    <a href="/create_book/">Добавить книгу</a>
     {% for i in books %}
         <li>
             <h2>{{ i.title }}</h2>
@@ -11,7 +12,16 @@
                 <p>{{ i.created_at }}</p>
             </h4>
             <h5>
-                 <a href="/book_detail/{{ i.id }}/">Подробнее...</a>
+                <p>
+                    <a href="/book_detail/{{ i.id }}/">Подробнее...</a>
+                </p>
+                 <p>
+                    <a href="/book_detail/{{ i.id }}/update/">Изменить</a>
+                 </p>
+                 <P>
+                    <a href="/book_detail/{{ i.id }}/delete/">Удалить</a>
+                 </P>
+                 
             </h5>
         </li>
     {% endfor %}

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'book',
     'myShop',
+    'cloth',
 ]
 
 MIDDLEWARE = [

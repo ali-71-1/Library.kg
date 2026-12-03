@@ -20,6 +20,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from book.views import about_me, favorite_writers,current_datetime, book_view, book_list_view
 from myShop.views import product_list_view, product_detail_view
+from cloth.views import cloth_list_view
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about_me/', about_me),
@@ -29,5 +30,6 @@ urlpatterns = [
     path('book_detail/<int:id>/', book_list_view),
     path('product_list/', product_list_view),
     path('product_detail/<int:id>/', product_detail_view),
+    path('cloth_list/', cloth_list_view),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

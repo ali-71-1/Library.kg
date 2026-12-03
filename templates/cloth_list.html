@@ -1,0 +1,45 @@
+<ul>
+    {% for i in clothes %}
+
+    <li>
+        <h2>{{ i.title }}</h2>
+        <p>{{ i.price }}</p>
+        <p>{{ i.created_at }}</p>
+    </li>
+
+    <li>
+        {% for buyer in i.buyers.all %}
+            {% if buyer.name %}
+                <p>{{ buyer.name }}</p>
+            {% endif %}
+
+            {% empty %}
+            <p>Покупатель еще не указан!</p>
+        {% endfor %}
+    </li>
+
+    <li>
+        {% with tag=i.tag_numbers.first %}
+            {% if tag %}
+                <p>{{ tag.number }}</p>
+            {% else %}
+                <p>Номер бирки не указан!</p>
+            {% endif %}
+        {% endwith %}
+    </li>
+
+    {% for rev in i.comments.all %}
+        <li>
+            {% if rev.text %}
+                <p>{{ rev.text }}</p>
+            {% else %}
+                <p>Описание не добавлено</p>
+            {% endif %}
+
+            <p>{{ rev.mark }}</p>
+            <p>{{ rev.created_at }}</p>
+        </li>
+    {% endfor %}
+
+    {% endfor %}
+</ul>

@@ -1,0 +1,19 @@
+<h1>Мой личный кабинет</h1>
+
+<ul>
+   <form action="/logout/">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+   </form>
+
+    <li>
+        <h2>Личный кабинет - {{ user.username }}</h2>  
+        <img src="{{ user.photo.url }}" alt="" width="300" height="300">
+        <p>Имя - {{ user.first_name }}</p>
+        <p>Фамилия - {{ user.last_name }}</p>
+        <p>Почта - {{ user.email}}</p>
+        <p>Пол - {{ user.gender }}</p>
+        <p>Биография - {{ user.bio }}</p>
+    </li>
+
+</ul>

@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'book',
     'myShop',
     'cloth',
+    'users',
 ]
 
 MIDDLEWARE = [

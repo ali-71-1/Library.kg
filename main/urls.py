@@ -21,6 +21,7 @@ from django.conf.urls.static import static
 from book.views import about_me, favorite_writers,current_datetime, book_view, book_list_view, create_book_view, update_book_view, delete_book_view
 from myShop.views import product_list_view, product_detail_view
 from cloth.views import cloth_list_view
+from users.views import register_view, auth_login_view, auth_logout_view, profile_view
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about_me/', about_me),
@@ -40,5 +41,10 @@ urlpatterns = [
     path('cloth_list/', cloth_list_view),
 
     path('create_book/', create_book_view),
+
+    path('register/', register_view),
+    path('login/', auth_login_view),
+    path('logout/', auth_logout_view),
+    path('profile/', profile_view),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

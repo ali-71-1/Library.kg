@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжный мир</title>
+    <link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+</head>
+<body>
+
+    <!-- ========== ШАПКА ========== -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">📖</div>
+                <div class="logo-text">Книжный <span>мир</span></div>
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="{% url 'book' %}" class="active">Главная</a></li>
+                    <li><a href="{% url 'register' %}">Регистрация</a></li>
+                    <li><a href="{% url 'cloth_list' %}">Магазин одежды</a></li>
+                    <li><a href="/admin/" class="admin-btn">Вход админ панель</a></li>
+                </ul>
+            </nav>
+
+            <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
+    <main class="main-content">
+        <h1>Добро пожаловать в Книжный мир</h1>
+        <p>Здесь вы найдёте лучшие книги, уютную атмосферу и стильную одежду для настоящих книголюбов.</p>
+    </main>
+
+   

@@ -1,6 +1,53 @@
-<h1>Изменить книгу - {{ book_id.title }}</h1>
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Изменить</button>
-</form>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/book_form.css' %}">
+
+{% include 'layouts/header.html' %}
+
+<section class="form-section">
+    <div class="form-container">
+
+        <!-- Кнопка назад -->
+        <a href="{% url 'book_detail' book_id.id %}" class="btn-back">← Назад к книге</a>
+
+        <div class="form-card">
+            <h1 class="form-title">Изменить книгу</h1>
+            <p class="form-subtitle">«{{ book_id.title }}»</p>
+
+            <form method="POST" enctype="multipart/form-data" class="book-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="form-group {% if field.errors %}has-error{% endif %}">
+                    <label for="{{ field.id_for_label }}" class="form-label">
+                        {{ field.label }}
+                        {% if field.field.required %}<span class="required">*</span>{% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="form-errors">
+                            {% for error in field.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <!-- Кнопки -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-save">💾 Сохранить изменения</button>
+                    <a href="{% url 'book_detail' book_id.id %}" class="btn btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}

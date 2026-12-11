@@ -1,28 +1,128 @@
-<h1>Книги</h1>
-<ul>
-    <a href="/create_book/">Добавить книгу</a>
-    {% for i in books %}
-        <li>
-            <h2>{{ i.title }}</h2>
-            <img src="{{ i.image_1.url }}" alt="{{ i.title }}">
-            <h3>
-                <p>Автор: {{ i.author }}</p>
-            </h3>
-            <h4>
-                <p>{{ i.created_at }}</p>
-            </h4>
-            <h5>
-                <p>
-                    <a href="/book_detail/{{ i.id }}/">Подробнее...</a>
-                </p>
-                 <p>
-                    <a href="/book_detail/{{ i.id }}/update/">Изменить</a>
-                 </p>
-                 <P>
-                    <a href="/book_detail/{{ i.id }}/delete/">Удалить</a>
-                 </P>
-                 
-            </h5>
-        </li>
-    {% endfor %}
-</ul>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/book_list.css' %}">
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/search.css' %}">
+<link rel="stylesheet" href="{% static 'css/book_detail.css' %}">
+
+{% include 'layouts/header.html' %}
+
+<!-- ВРЕМЕННЫЕ СТИЛИ ДЛЯ ПРОВЕРКИ -->
+<style>
+    .pagination {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-top: 40px !important;
+        flex-wrap: wrap !important;
+    }
+    .page-btn {
+        display: inline-block !important;
+        padding: 10px 20px !important;
+        background-color: red !important; /* Специально красный, чтобы увидеть */
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 10px !important;
+    }
+    .page-numbers {
+        display: flex !important;
+        gap: 6px !important;
+        background: #fff !important;
+        padding: 6px !important;
+        border-radius: 10px !important;
+    }
+    .page-num {
+        display: inline-block !important;
+        padding: 10px 15px !important;
+        background: blue !important; /* Специально синий */
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 5px !important;
+    }
+</style>
+<section class="books-section">
+    <div class="books-container">
+        
+        <!-- Кнопка назад -->
+        <a href="/" class="btn-back">← На главную</a>
+
+        <!-- Заголовок и кнопка добавления -->
+        <div class="books-header">
+            <h1>📚 Книги</h1>
+            <a href="/create_book/" class="btn-add">+ Добавить книгу</a>
+        </div>
+
+        <!-- Форма поиска -->
+        <form action="{% url 'search' %}" method="GET" class="search-form">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    name="q" 
+                    placeholder="Поиск книг по названию..." 
+                    class="search-input"
+                    autocomplete="off"
+                >
+                <button type="submit" class="search-btn">Найти</button>
+            </div>
+        </form>
+
+        <!-- Сетка карточек книг (ОДИН РАЗ) -->
+        <div class="books-grid">
+            {% for i in books %}
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="{{ i.image_1.url }}" alt="{{ i.title }}">
+                </div>
+                <div class="book-info">
+                    <h2 class="book-title">{{ i.title }}</h2>
+                    <p class="book-author">Автор: {{ i.author }}</p>
+                    <p class="book-date">{{ i.created_at }}</p>
+                    <div class="book-actions">
+                        <a href="/book_detail/{{ i.id }}/" class="btn btn-view">Подробнее</a>
+                        <a href="/book_detail/{{ i.id }}/update/" class="btn btn-edit">Изменить</a>
+                        <a href="/book_detail/{{ i.id }}/delete/" class="btn btn-delete">Удалить</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="empty-message">Книг пока нет. Добавьте первую! 📖</p>
+            {% endfor %}
+        </div>
+
+        <!-- 👇 БЛОК ПАГИНАЦИИ 👇 -->
+        {% if books.has_other_pages %}
+        <div class="pagination">
+            <!-- Кнопка "Назад" -->
+            {% if books.has_previous %}
+                <a href="?page={{ books.previous_page_number }}" class="page-btn">← Назад</a>
+            {% else %}
+                <span class="page-btn disabled">← Назад</span>
+            {% endif %}
+
+            <!-- Номера страниц -->
+            <div class="page-numbers">
+                {% for num in books.paginator.page_range %}
+                    {% if books.number == num %}
+                        <span class="page-num active">{{ num }}</span>
+                    {% else %}
+                        <a href="?page={{ num }}" class="page-num">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- Кнопка "Вперед" -->
+            {% if books.has_next %}
+                <a href="?page={{ books.next_page_number }}" class="page-btn">Вперед →</a>
+            {% else %}
+                <span class="page-btn disabled">Вперед →</span>
+            {% endif %}
+        </div>
+        {% endif %}
+        <!-- 👆 КОНЕЦ ПАГИНАЦИИ 👆 -->
+
+    </div> <!-- Закрытие books-container -->
+</section> <!-- Закрытие books-section -->
+
+{% include 'layouts/footer.html' %}

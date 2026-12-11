@@ -1,6 +1,12 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from users.models import CustomUser
+from captcha.fields import CaptchaField
+
+class CustomAuthForm(AuthenticationForm):
+    captcha = CaptchaField(label='Введите текст с картинки!')
+
+
 
 GENDER = (
         ('М', 'М'),

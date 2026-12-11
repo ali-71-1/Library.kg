@@ -3,16 +3,16 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm 
 from django.contrib.auth.models import User
 from users.models import CustomUser
-from users.forms import CustomRegisterForm
+from users.forms import CustomRegisterForm, CustomAuthForm
 
 def register_view(request):
     if request.method == "POST":
-        user_form = CustomRegisterForm(request.POST, request.FILES)
+        user_form = CustomAuthForm(request.POST, request.FILES)
         if user_form.is_valid():
             user_form.save()
             return redirect('/login/')
     else:
-        user_form = CustomRegisterForm()
+        user_form = CustomAuthForm()
     return render(request, 'register.html', {'form': user_form})
 
 

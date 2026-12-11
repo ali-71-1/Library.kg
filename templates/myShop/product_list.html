@@ -1,21 +1,62 @@
-<h1>Товары</h1>
-<ul>
-    {% for i in products %}
-        <li>
-            <h2>{{ i.name }}</h2>
-            <h3>
-                <p>Артикул: {{ i.sku }}</p>
-            </h3>
-            <h4>
-                <p>Цена: {{ i.price }}</p>
-                <p>Количество на складе: {{ i.stock }}</p>
-                <p>В наличии: {% if i.is_available %}Да{% else %}Нет{% endif %}</p>
-                <p>Дата поступления: {{ i.create_data_product }}</p>
-                <p>{{ i.created_at }}</p>
-            </h4>
-            <h5>
-                <a href="/product_detail/{{ i.id }}/">Подробнее...</a>
-            </h5>
-        </li>
-    {% endfor %}
-</ul>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/product_list.css' %}">
+
+{% include 'layouts/header.html' %}
+
+<section class="products-section">
+    <div class="products-container">
+
+        <!-- Заголовок -->
+        <div class="products-header">
+            <h1>📦 Товары</h1>
+            <p>Все товары нашего магазина</p>
+        </div>
+
+        <!-- Сетка карточек -->
+        <div class="products-grid">
+            {% for i in products %}
+            <div class="product-card {% if not i.is_available %}product-unavailable{% endif %}">
+
+                <!-- Статус наличия -->
+                <div class="product-status {% if i.is_available %}status-available{% else %}status-unavailable{% endif %}">
+                    {% if i.is_available %}✅ В наличии{% else %}❌ Нет в наличии{% endif %}
+                </div>
+
+                <!-- Название -->
+                <h2 class="product-title">{{ i.name }}</h2>
+
+                <!-- Артикул -->
+                <p class="product-sku">Артикул: <strong>{{ i.sku }}</strong></p>
+
+                <!-- Цена -->
+                <div class="product-price">{{ i.price }} сом</div>
+
+                <!-- Характеристики -->
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">📦 На складе</span>
+                        <span class="meta-value">{{ i.stock }} шт.</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">📅 Поступление</span>
+                        <span class="meta-value">{{ i.create_data_product|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+
+                <!-- Дата публикации -->
+                <p class="product-date">🕒 {{ i.created_at|date:"d.m.Y H:i" }}</p>
+
+                <!-- Кнопка -->
+                <a href="/product_detail/{{ i.id }}/" class="product-btn">
+                    Подробнее →
+                </a>
+            </div>
+            {% empty %}
+            <p class="empty-message">Товаров пока нет 📦</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}

@@ -1,15 +1,87 @@
-<h1> {{ book_id.title }} </h1>
-<img src="{{ book_id.image_2.url }}" alt="{{ book_id.title }}">
-<h2>
-    <p>Автор: {{ book_id.author }}</p>
-</h2>
-<h3>
-    <p>Описание: {{ book_id.descripiton }}</p>
-</h3>
-<h4>
-    <p>Жанр: {{ book_id.genre }}</p>
-    <p>Слушать аудиокнигу: <a href="{{ book_id.audio.url }}" target="_blank">Слушать</a></p>
-    <p>Количество страниц: {{ book_id.count_pages }}</p>
-    <P>Дата создания книги: {{ book_id.create_data_book }}</P>
-    <p>Дата создания поста: {{ book_id.created_at }}</p> 
-</h4>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/book_detail.css' %}">
+
+{% include 'layouts/header.html' %}
+
+<section class="book-detail-section">
+    <div class="book-detail-container">
+
+        <!-- Кнопка назад -->
+        <a href="{% url 'book' %}" class="btn-back">← Назад к книгам</a>
+
+        <div class="book-detail">
+
+            <!-- Левая колонка: обложка -->
+            <div class="book-detail-cover">
+                <img src="{{ book_id.image_2.url }}" alt="{{ book_id.title }}">
+            </div>
+
+            <!-- Правая колонка: информация -->
+            <div class="book-detail-info">
+                <h1 class="book-detail-title">{{ book_id.title }}</h1>
+
+                <p class="book-detail-author">Автор: <strong>{{ book_id.author }}</strong></p>
+
+                <!-- Жанр -->
+                <span class="book-genre-badge">{{ book_id.genre }}</span>
+
+                <!-- Описание -->
+                <div class="book-description">
+                    <h3>Описание</h3>
+                    <p>{{ book_id.descripiton }}</p>
+                </div>
+
+               <!-- Характеристики -->
+<div class="product-meta">
+    <!-- 1 -->
+    <div class="meta-item">
+        <span class="meta-label">📄 Страниц</span>
+        <span class="meta-value">{{ book_id.count_pages }}</span>
+    </div>
+    <!-- 2 -->
+    <div class="meta-item">
+        <span class="meta-label">📅 Дата создания книги</span>
+        <span class="meta-value">{{ book_id.create_data_book }}</span>
+    </div>
+    <!-- 3 -->
+    <div class="meta-item">
+        <span class="meta-label">🕒 Дата публикации</span>
+        <span class="meta-value">{{ book_id.created_at }}</span>
+    </div>
+    
+    <!-- 4 (Ваш счетчик, вынесли сюда) -->
+    <div class="meta-item">
+        <span class="meta-label">👀 Просмотры</span>
+        <span class="meta-value">{{ book_id.views }}</span>
+    </div>
+</div>
+
+                <!-- Аудиокнига -->
+{% if book_id.audio_book %}
+<div class="book-audio">
+    <div class="audio-info">
+        <span class="audio-icon">🎧</span>
+        <div>
+            <p class="audio-title">Аудиокнига доступна</p>
+            <p class="audio-subtitle">Слушайте на YouTube</p>
+        </div>
+    </div>
+    
+    <a href="{{ book_id.audio_book }}" target="_blank" rel="noopener noreferrer" class="btn-audio">
+        ▶ Слушать
+    </a>
+</div>
+{% endif %}
+
+                <!-- Кнопки действий -->
+                <div class="book-detail-actions">
+                    <a href="/book_detail/{{ book_id.id }}/update/" class="btn btn-edit">✏ Изменить</a>
+                    <a href="/book_detail/{{ book_id.id }}/delete/" class="btn btn-delete">🗑 Удалить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}

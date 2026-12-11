@@ -1,45 +1,90 @@
-<ul>
-    {% for i in clothes %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/clothes_list.css' %}">
 
-    <li>
-        <h2>{{ i.title }}</h2>
-        <p>{{ i.price }}</p>
-        <p>{{ i.created_at }}</p>
-    </li>
+{% include 'layouts/header.html' %}
 
-    <li>
-        {% for buyer in i.buyers.all %}
-            {% if buyer.name %}
-                <p>{{ buyer.name }}</p>
-            {% endif %}
+<section class="clothes-section">
+    <div class="clothes-container">
 
+        <!-- Заголовок -->
+        <div class="clothes-header">
+            <h1>🛍 Магазин одежды</h1>
+            <p>Стильные вещи для настоящих книголюбов</p>
+        </div>
+
+        <!-- Сетка карточек -->
+        <div class="clothes-grid">
+            {% for i in clothes %}
+            <div class="clothes-card">
+
+                <!-- Цена -->
+                <div class="clothes-price-badge">{{ i.price }} сом</div>
+
+                <!-- Название -->
+                <h2 class="clothes-title">{{ i.title }}</h2>
+
+                <!-- Дата -->
+                <p class="clothes-date">📅 {{ i.created_at|date:"d.m.Y" }}</p>
+
+                <!-- Покупатель -->
+                <div class="clothes-block">
+                    <span class="block-label">👤 Покупатель</span>
+                    {% for buyer in i.buyers.all %}
+                        {% if buyer.name %}
+                            <span class="block-value">{{ buyer.name }}</span>
+                        {% endif %}
+                    {% empty %}
+                        <span class="block-empty">Покупатель ещё не указан</span>
+                    {% endfor %}
+                </div>
+
+                <!-- Бирка -->
+                <div class="clothes-block">
+                    <span class="block-label">🏷 Номер бирки</span>
+                    {% with tag=i.tag_numbers.first %}
+                        {% if tag %}
+                            <span class="block-value">{{ tag.number }}</span>
+                        {% else %}
+                            <span class="block-empty">Номер бирки не указан</span>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+
+                <!-- Отзывы -->
+                <div class="clothes-comments">
+                    <h3 class="comments-title">
+                        💬 Отзывы
+                        <span class="comments-count">{{ i.comments.all|length }}</span>
+                    </h3>
+
+                    {% for rev in i.comments.all %}
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span class="comment-mark">
+                                {% if rev.mark %}{{ rev.mark }} / 5 ⭐{% else %}—{% endif %}
+                            </span>
+                            <span class="comment-date">{{ rev.created_at|date:"d.m.Y" }}</span>
+                        </div>
+                        <p class="comment-text">
+                            {% if rev.text %}
+                                {{ rev.text }}
+                            {% else %}
+                                <span class="comment-empty">Описание не добавлено</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    {% empty %}
+                    <p class="comments-empty">Отзывов пока нет</p>
+                    {% endfor %}
+                </div>
+
+            </div>
             {% empty %}
-            <p>Покупатель еще не указан!</p>
-        {% endfor %}
-    </li>
+            <p class="empty-message">Одежды пока нет. Добавьте первую! 👕</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 
-    <li>
-        {% with tag=i.tag_numbers.first %}
-            {% if tag %}
-                <p>{{ tag.number }}</p>
-            {% else %}
-                <p>Номер бирки не указан!</p>
-            {% endif %}
-        {% endwith %}
-    </li>
-
-    {% for rev in i.comments.all %}
-        <li>
-            {% if rev.text %}
-                <p>{{ rev.text }}</p>
-            {% else %}
-                <p>Описание не добавлено</p>
-            {% endif %}
-
-            <p>{{ rev.mark }}</p>
-            <p>{{ rev.created_at }}</p>
-        </li>
-    {% endfor %}
-
-    {% endfor %}
-</ul>
+{% include 'layouts/footer.html' %}

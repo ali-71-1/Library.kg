@@ -1,19 +1,94 @@
-<h1>Мой личный кабинет</h1>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
 
-<ul>
-   <form action="/logout/">
-        {% csrf_token %}
-        <button type="submit">Выйти</button>
-   </form>
+{% include 'layouts/header.html' %}
 
-    <li>
-        <h2>Личный кабинет - {{ user.username }}</h2>  
-        <img src="{{ user.photo.url }}" alt="" width="300" height="300">
-        <p>Имя - {{ user.first_name }}</p>
-        <p>Фамилия - {{ user.last_name }}</p>
-        <p>Почта - {{ user.email}}</p>
-        <p>Пол - {{ user.gender }}</p>
-        <p>Биография - {{ user.bio }}</p>
-    </li>
+<section class="profile-section">
+    <div class="profile-container">
 
-</ul>
+        <!-- Заголовок страницы -->
+        <div class="profile-header">
+            <h1>Мой личный кабинет</h1>
+            <p>Управляйте своей информацией и настройками профиля</p>
+        </div>
+
+        <div class="profile-layout">
+
+            <!-- ===== Левая колонка: аватар ===== -->
+            <aside class="profile-sidebar">
+                <div class="profile-avatar-card">
+                    <div class="profile-avatar">
+                        {% if user.photo %}
+                            <img src="{{ user.photo.url }}" alt="{{ user.username }}">
+                        {% else %}
+                            <div class="avatar-placeholder">
+                                {{ user.username|first|upper }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <h2 class="profile-username">{{ user.username }}</h2>
+                    <p class="profile-fullname">
+                        {{ user.first_name }} {{ user.last_name }}
+                    </p>
+
+                    <form action="/logout/" method="POST" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout">🚪 Выйти</button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- ===== Правая колонка: информация ===== -->
+            <main class="profile-main">
+                <div class="profile-info-card">
+                    <h3 class="profile-info-title">📋 Личная информация</h3>
+
+                    <div class="profile-info-grid">
+                        <div class="info-item">
+                            <span class="info-label">👤 Имя</span>
+                            <span class="info-value">
+                                {% if user.first_name %}{{ user.first_name }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">👥 Фамилия</span>
+                            <span class="info-value">
+                                {% if user.last_name %}{{ user.last_name }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">📧 Почта</span>
+                            <span class="info-value">
+                                {% if user.email %}{{ user.email }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">⚧ Пол</span>
+                            <span class="info-value">
+                                {% if user.gender %}{{ user.gender }}{% else %}—{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-info-card">
+                    <h3 class="profile-info-title">📝 О себе</h3>
+                    <p class="profile-bio">
+                        {% if user.bio %}
+                            {{ user.bio }}
+                        {% else %}
+                            <span class="bio-empty">Биография пока не заполнена</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </main>
+        </div>
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}

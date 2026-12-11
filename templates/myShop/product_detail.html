@@ -1,37 +1,108 @@
-<h1>{{ product_id.name }}</h1>
-<h2>
-    <p>Артикул: {{ product_id.sku }}</p>
-</h2>
-<h3>
-    <p>Описание: {{ product_id.description }}</p>
-</h3>
-<h4>
-    <p>Цена: {{ product_id.price }}</p>
-    <p>Количество на складе: {{ product_id.stock }}</p>
-    <p>В наличии: {% if product_id.is_available %}Да{% else %}Нет{% endif %}</p>
-    <p>Дата поступления: {{ product_id.create_data_product }}</p>
-    <p>Дата создания: {{ product_id.created_at }}</p>
-</h4>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
 
-<h2>Серийный номер</h2>
-{% if product_id.serialnumber %}
-    <h3>
-        <p>Номер: {{ product_id.serialnumber.number }}</p>
-        <p>Дата выдачи: {{ product_id.serialnumber.issued_at }}</p>
-    </h3>
-{% else %}
-    <p>Серийный номер не указан</p>
-{% endif %}
+{% include 'layouts/header.html' %}
 
-<h2>Комментарии к товару</h2>
-<ul>
-    {% for comment in product_id.productcomment_set.all %}
-        <li>
-            <h3>
-                <p>Автор: {{ comment.author }}</p>
-            </h3>
-            <p>Комментарий: {{ comment.text }}</p>
-            <p>{{ comment.created_at }}</p>
-        </li>
-    {% endfor %}
-</ul>
+<section class="product-detail-section">
+    <div class="product-detail-container">
+
+        <!-- Кнопка назад -->
+        <a href="{% url 'product_list' %}" class="btn-back">← Назад к товарам</a>
+
+        <div class="product-detail">
+
+            <!-- ===== Левая колонка: основная информация ===== -->
+            <div class="product-detail-main">
+
+                <!-- Статус -->
+                <div class="product-status {% if product_id.is_available %}status-available{% else %}status-unavailable{% endif %}">
+                    {% if product_id.is_available %}✅ В наличии{% else %}❌ Нет в наличии{% endif %}
+                </div>
+
+                <!-- Название -->
+                <h1 class="product-detail-title">{{ product_id.name }}</h1>
+
+                <!-- Артикул -->
+                <p class="product-detail-sku">Артикул: <strong>{{ product_id.sku }}</strong></p>
+
+                <!-- Цена -->
+                <div class="product-detail-price">{{ product_id.price }} сом</div>
+
+                <!-- Описание -->
+                {% if product_id.description %}
+                <div class="product-description">
+                    <h3>📝 Описание</h3>
+                    <p>{{ product_id.description }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Характеристики -->
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">📦 На складе</span>
+                        <span class="meta-value">{{ product_id.stock }} шт.</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">📅 Дата поступления</span>
+                        <span class="meta-value">{{ product_id.create_data_product|date:"d.m.Y" }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">🕒 Дата создания</span>
+                        <span class="meta-value">{{ product_id.created_at|date:"d.m.Y H:i" }}</span>
+                    </div>
+                </div>
+
+                <!-- Серийный номер -->
+                <div class="product-serial">
+                    <h3 class="section-title">🔢 Серийный номер</h3>
+                    {% if product_id.serialnumber %}
+                        <div class="serial-card">
+                            <div class="serial-item">
+                                <span class="serial-label">Номер</span>
+                                <span class="serial-value">{{ product_id.serialnumber.number }}</span>
+                            </div>
+                            <div class="serial-item">
+                                <span class="serial-label">Дата выдачи</span>
+                                <span class="serial-value">{{ product_id.serialnumber.issued_at|date:"d.m.Y" }}</span>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="serial-empty">Серийный номер не указан</p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <!-- ===== Правая колонка: комментарии ===== -->
+            <aside class="product-detail-sidebar">
+                <div class="comments-card">
+                    <h3 class="comments-title">
+                        💬 Комментарии
+                        <span class="comments-count">{{ product_id.productcomment_set.all|length }}</span>
+                    </h3>
+
+                    <div class="comments-list">
+                        {% for comment in product_id.productcomment_set.all %}
+                        <div class="comment-card">
+                            <div class="comment-header">
+                                <div class="comment-author">
+                                    <span class="author-avatar">{{ comment.author|first|upper }}</span>
+                                    <span class="author-name">{{ comment.author }}</span>
+                                </div>
+                                <span class="comment-date">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                            <p class="comment-text">{{ comment.text }}</p>
+                        </div>
+                        {% empty %}
+                        <p class="comments-empty">Комментариев пока нет</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+{% include 'layouts/footer.html' %}

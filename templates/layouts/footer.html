@@ -1,0 +1,59 @@
+ <!-- ========== ПОДВАЛ ========== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>О нас</h3>
+                <p>Книжный мир — это место, где книги оживают. Мы предлагаем широкий выбор литературы и тематической одежды для настоящих ценителей чтения.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="{% url 'book' %}">Главная</a></li>
+                    <li><a href="{% url 'register' %}">Регистрация</a></li>
+                    <li><a href="{% url 'cloth_list' %}">Магазин одежды</a></li>
+                    <li><a href="/admin/">Вход админ панель</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Контакты</h3>
+                <p>📍 г. Москва, ул. Книжная, д. 12</p>
+                <p>📞 +7 (999) 123-45-67</p>
+                <p>✉️ info@bookworld.ru</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Мы в соцсетях</h3>
+                <p>Подписывайтесь, чтобы быть в курсе новинок и акций!</p>
+                <div class="social-links">
+                    <a href="#" title="ВКонтакте">VK</a>
+                    <a href="#" title="Telegram">TG</a>
+                    <a href="#" title="Instagram">IG</a>
+                    <a href="#" title="YouTube">YT</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>Книжный мир</span>. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        burgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

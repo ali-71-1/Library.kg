@@ -33,8 +33,8 @@ class CustomRegisterForm(UserCreationForm):
             'gender'
 
         )
-        def save(self, commit=True):
-            user = super(CustomRegisterForm, self).save(commit=False)
-            if commit:
-                user.save()
-            return user
+    def save(self, commit=True):
+        user = super(CustomRegisterForm, self).save(commit=False)
+        if commit:
+            user.save()
+        return user

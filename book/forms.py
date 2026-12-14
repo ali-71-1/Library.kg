@@ -4,4 +4,5 @@ from book.models import Book
 class BookForm(forms.ModelForm):
     class Meta:
         model = Book
+        exclude = ['views']
         fields = '__all__'

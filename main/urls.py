@@ -18,9 +18,6 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from myShop.views import product_list_view, product_detail_view
-from cloth.views import cloth_list_view
-from users.views import register_view, auth_login_view, auth_logout_view, profile_view
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('cloth.link')),
